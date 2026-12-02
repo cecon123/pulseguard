@@ -19,7 +19,9 @@ interface TelemetryViewProps {
 export function TelemetryView({ snapshot, onGoConsole }: TelemetryViewProps) {
   const { vault, reactor, positions, ticks, executions, reactions, deployment } = snapshot;
 
-  const avgLat = Number(vault.avgLatencySeconds);
+  const totalLat = executions.reduce((acc, e) => acc + Number(e.latencySeconds), 0);
+  const avgLat = executions.length > 0 ? totalLat / executions.length : Number(vault.avgLatencySeconds);
+  const avgLatLabel = executions.length > 0 ? `${avgLat.toFixed(2)}s` : "—";
   const legacyBaseline = 14; // Typical legacy ~7s reactive block + callback wait
   const speedup = avgLat > 0 ? (legacyBaseline / avgLat).toFixed(1) : "—";
 
@@ -106,8 +108,7 @@ export function TelemetryView({ snapshot, onGoConsole }: TelemetryViewProps) {
             <div className="min-w-0">
               <div className="text-xs font-semibold">Hop 3 · Verified Proxy Callback</div>
               <div className="mt-0.5 font-mono text-[11px] text-[#10B981] tabular-nums">
-                {vault.executedPositions.toString()} executed · avg{" "}
-                {executions.length > 0 ? `${avgLat}s` : "—"} end-to-end
+                {vault.executedPositions.toString()} executed · avg {avgLatLabel} end-to-end
               </div>
             </div>
           </div>
@@ -136,7 +137,7 @@ export function TelemetryView({ snapshot, onGoConsole }: TelemetryViewProps) {
           </div>
           <div className="mt-2 flex items-baseline gap-1.5">
             <span className="font-mono text-2xl font-bold tracking-tight text-[#059669] tabular-nums">
-              {executions.length > 0 ? `${avgLat}s` : "—"}
+              {avgLatLabel}
             </span>
             {executions.length > 0 && (
               <span className="font-mono text-[11px] font-semibold text-[#059669]">
@@ -216,7 +217,7 @@ export function TelemetryView({ snapshot, onGoConsole }: TelemetryViewProps) {
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#059669]">PulseGuard on Reactive Omni (Measured)</span>
                 <span className="font-mono font-bold text-[#059669] tabular-nums">
-                  {executions.length > 0 ? `${avgLat}s avg` : "Pending"}
+                  {executions.length > 0 ? `${avgLatLabel} avg` : "Pending"}
                 </span>
               </div>
               <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#EEF1F5]">

@@ -16,7 +16,7 @@ contract DeployReactor {
     function run() external returns (PulseGuardReactor reactor) {
         uint256 pk = vm.envUint("PRIVATE_KEY");
         vm.startBroadcast(pk);
-        reactor = new PulseGuardReactor{value: 1 ether}();
+        reactor = new PulseGuardReactor{value: 0.4 ether}();
         vm.stopBroadcast();
     }
 }

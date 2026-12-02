@@ -66,7 +66,7 @@ contract PulseGuardReactor is AbstractReactive {
     address public immutable owner;
     uint256 public originChainId;
     address public vaultAddress;
-    uint64 public callbackGasLimit = 350_000;
+    uint64 public callbackGasLimit = 800_000;
     bool public subscribed;
 
     uint256 public totalTicksProcessed;
@@ -131,6 +131,11 @@ contract PulseGuardReactor is AbstractReactive {
         );
 
         emit VaultConfigured(originChainId_, vaultAddress_, callbackGasLimit_);
+    }
+
+    function setCallbackGasLimit(uint64 newGasLimit) external onlyOwner {
+        if (newGasLimit < 300_000) revert InvalidConfig();
+        callbackGasLimit = newGasLimit;
     }
 
     /// @inheritdoc IReactive

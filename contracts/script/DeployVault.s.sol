@@ -22,7 +22,7 @@ contract DeployVault {
         address reactorAddr = vm.envAddress("REACTOR_ADDRESS");
 
         vm.startBroadcast(pk);
-        vault = new PulseGuardVault{value: 0.015 ether}(
+        vault = new PulseGuardVault{value: 0.005 ether}(
             IPayable(payable(BASE_SEPOLIA_CALLBACK_PROXY)),
             reactorAddr,
             3200_00000000 // $3,200.00 initial ETH/USDC reference price
