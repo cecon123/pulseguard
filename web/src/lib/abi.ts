@@ -1,0 +1,193 @@
+export const PULSEGUARD_VAULT_ABI = [
+  {
+    type: "function",
+    name: "getOverview",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [
+      {
+        name: "",
+        type: "tuple",
+        components: [
+          { name: "admin", type: "address" },
+          { name: "callbackProxy", type: "address" },
+          { name: "reactiveSender", type: "address" },
+          { name: "currentPriceE8", type: "uint256" },
+          { name: "totalTicks", type: "uint256" },
+          { name: "totalPositions", type: "uint256" },
+          { name: "armedPositions", type: "uint256" },
+          { name: "executedPositions", type: "uint256" },
+          { name: "avgLatencySeconds", type: "uint256" },
+          { name: "callbackReserveWei", type: "uint256" },
+        ],
+      },
+    ],
+  },
+  {
+    type: "function",
+    name: "getPositions",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [
+      {
+        name: "list",
+        type: "tuple[]",
+        components: [
+          { name: "id", type: "uint256" },
+          { name: "owner", type: "address" },
+          { name: "label", type: "string" },
+          { name: "actionType", type: "uint8" },
+          { name: "status", type: "uint8" },
+          { name: "notionalWei", type: "uint256" },
+          { name: "entryPriceE8", type: "uint256" },
+          { name: "triggerPriceE8", type: "uint256" },
+          { name: "armedAt", type: "uint64" },
+          { name: "executedAt", type: "uint64" },
+          { name: "executedPriceE8", type: "uint256" },
+          { name: "originTickId", type: "uint256" },
+          { name: "originTimestamp", type: "uint64" },
+          { name: "latencySeconds", type: "uint64" },
+          { name: "originBlock", type: "uint256" },
+          { name: "callbackBlock", type: "uint256" },
+        ],
+      },
+    ],
+  },
+  {
+    type: "function",
+    name: "getTicks",
+    stateMutability: "view",
+    inputs: [{ name: "limit", type: "uint256" }],
+    outputs: [
+      {
+        name: "list",
+        type: "tuple[]",
+        components: [
+          { name: "tickId", type: "uint256" },
+          { name: "priceE8", type: "uint256" },
+          { name: "deltaBps", type: "int256" },
+          { name: "timestamp", type: "uint64" },
+          { name: "blockNumber", type: "uint256" },
+        ],
+      },
+    ],
+  },
+  {
+    type: "function",
+    name: "getExecutions",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [
+      {
+        name: "",
+        type: "tuple[]",
+        components: [
+          { name: "positionId", type: "uint256" },
+          { name: "originTickId", type: "uint256" },
+          { name: "actionType", type: "uint8" },
+          { name: "triggerPriceE8", type: "uint256" },
+          { name: "fillPriceE8", type: "uint256" },
+          { name: "originTimestamp", type: "uint64" },
+          { name: "callbackTimestamp", type: "uint64" },
+          { name: "latencySeconds", type: "uint64" },
+          { name: "originBlock", type: "uint256" },
+          { name: "callbackBlock", type: "uint256" },
+        ],
+      },
+    ],
+  },
+  {
+    type: "function",
+    name: "armPosition",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "label", type: "string" },
+      { name: "actionType", type: "uint8" },
+      { name: "triggerPriceE8", type: "uint256" },
+      { name: "notionalWei", type: "uint256" },
+    ],
+    outputs: [{ name: "positionId", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "cancelPosition",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "positionId", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "pushMarketTick",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "newPriceE8", type: "uint256" }],
+    outputs: [{ name: "tickId", type: "uint256" }],
+  },
+] as const;
+
+export const PULSEGUARD_REACTOR_ABI = [
+  {
+    type: "function",
+    name: "getReactorOverview",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [
+      {
+        name: "",
+        type: "tuple",
+        components: [
+          { name: "owner", type: "address" },
+          { name: "originChainId", type: "uint256" },
+          { name: "vaultAddress", type: "address" },
+          { name: "callbackGasLimit", type: "uint64" },
+          { name: "subscribed", type: "bool" },
+          { name: "totalTicksProcessed", type: "uint256" },
+          { name: "totalCallbacksRequested", type: "uint256" },
+          { name: "activeRuleCount", type: "uint256" },
+          { name: "lastTickId", type: "uint256" },
+          { name: "lastPriceE8", type: "uint256" },
+          { name: "lastReactTimestamp", type: "uint64" },
+          { name: "reactBalanceWei", type: "uint256" },
+        ],
+      },
+    ],
+  },
+  {
+    type: "function",
+    name: "getRules",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [
+      {
+        name: "list",
+        type: "tuple[]",
+        components: [
+          { name: "positionId", type: "uint256" },
+          { name: "actionType", type: "uint8" },
+          { name: "triggerPriceE8", type: "uint256" },
+          { name: "active", type: "bool" },
+        ],
+      },
+    ],
+  },
+  {
+    type: "function",
+    name: "getReactions",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [
+      {
+        name: "",
+        type: "tuple[]",
+        components: [
+          { name: "id", type: "uint256" },
+          { name: "positionId", type: "uint256" },
+          { name: "originTickId", type: "uint256" },
+          { name: "priceE8", type: "uint256" },
+          { name: "originTimestamp", type: "uint64" },
+          { name: "reactTimestamp", type: "uint64" },
+          { name: "reactBlock", type: "uint256" },
+        ],
+      },
+    ],
+  },
+] as const;

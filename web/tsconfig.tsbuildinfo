@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/ArchitectureView.tsx","./src/components/ConsoleView.tsx","./src/components/PriceTriggerChart.tsx","./src/components/TelemetryView.tsx","./src/config/chains.ts","./src/lib/abi.ts","./src/lib/client.ts","./src/lib/format.test.ts","./src/lib/format.ts"],"version":"5.8.3"}
